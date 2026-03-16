@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soudure Guy Morin inc. - Soudure mobile Outaouais | Déléage</title>
+    <meta name="description" content="Service de soudure mobile en Outaouais depuis 2017. Guy Morin - réparation machinerie, fabrication sur mesure, soudure d'urgence. Appelez 819-449-7231">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://souduremorin.ca">
+    
+    <!-- Language tags -->
+    <link rel="alternate" hreflang="fr-ca" href="https://souduremorin.ca">
+    <link rel="alternate" hreflang="en-ca" href="https://souduremorin.ca/en">
+    
+    <!-- Robots -->
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph tags -->
+    <meta property="og:title" content="Soudure Guy Morin inc. - Soudure mobile Outaouais">
+    <meta property="og:description" content="Service de soudure mobile en Outaouais depuis 2017. Guy Morin - réparation machinerie, fabrication sur mesure, soudure d'urgence. Appelez 819-449-7231">
+    <meta property="og:image" content="https://souduremorin.ca/images/logo_white.png">
+    <meta property="og:url" content="https://souduremorin.ca">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_CA">
+    
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Soudure Guy Morin inc. - Soudure mobile Outaouais">
+    <meta name="twitter:description" content="Service de soudure mobile en Outaouais depuis 2017. Guy Morin - réparation machinerie, fabrication sur mesure, soudure d'urgence. Appelez 819-449-7231">
+    <meta name="twitter:image" content="https://souduremorin.ca/images/logo_white.png">
+    
+    <!-- Structured Data - LocalBusiness -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "Soudure Guy Morin inc.",
+        "alternateName": "Guy Morin Welding inc.",
+        "description": "Service de soudure mobile en Outaouais depuis 2017. Réparation de machinerie, fabrication sur mesure, soudure d'urgence.",
+        "url": "https://souduremorin.ca",
+        "telephone": "+1-819-449-7231",
+        "email": "info@souduremorin.ca",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "121 ch. Sainte-Thérèse-de-la-Gatineau",
+            "addressLocality": "Déléage",
+            "addressRegion": "QC",
+            "postalCode": "J9E 3A8",
+            "addressCountry": "CA"
+        },
+        "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 46.3833,
+            "longitude": -75.9833
+        },
+        "priceRange": "$$",
+        "openingHours": "Mo-Su 07:00-18:00",
+        "areaServed": [
+            {"@type": "Place", "name": "Outaouais"},
+            {"@type": "Place", "name": "Gatineau"},
+            {"@type": "Place", "name": "Maniwaki"},
+            {"@type": "Place", "name": "Déléage"}
+        ],
+        "serviceType": [
+            "Soudure mobile", 
+            "Réparation de machinerie", 
+            "Fabrication sur mesure", 
+            "Soudure de remorques"
+        ],
+        "image": "https://souduremorin.ca/images/logo_white.png"
+    }
+    </script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- GSAP + ScrollTrigger -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+    
+    <!-- Lenis Smooth Scroll -->
+    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    
+    <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#0a0a0a',
+            'primary-light': '#141414',
+            accent: '#c8c8c8',
+            'accent-hover': '#ffffff',
+            steel: '#4a4a4a',
+            'dark-surface': '#111111',
+            'dark-card': '#1a1a1a',
+            'text-muted': '#666666',
+          },
+          fontFamily: {
+            heading: ['Oswald', 'sans-serif'],
+            body: ['Roboto', 'sans-serif'],
+          }
+        }
+      }
+    }
+    </script>
+
+    <style>
+    /* Custom cursor */
+    .cursor {
+        position: fixed;
+        width: 20px;
+        height: 20px;
+        border: 2px solid #cccccc;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9999;
+        mix-blend-mode: difference;
+        transition: transform 0.15s ease, width 0.3s ease, height 0.3s ease;
+    }
+    .cursor--hover {
+        width: 60px;
+        height: 60px;
+        border-width: 1px;
+        background-color: rgba(200, 200, 200, 0.1);
+    }
+    @media (pointer: coarse) {
+        .cursor { display: none; }
+    }
+
+    /* Grain overlay */
+    .grain::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+        opacity: 0.025;
+        pointer-events: none;
+        z-index: 100;
+        animation: grain 8s steps(10) infinite;
+    }
+    @keyframes grain {
+        0%, 100% { transform: translate(0, 0); }
+        10% { transform: translate(-5%, -10%); }
+        20% { transform: translate(-15%, 5%); }
+        30% { transform: translate(7%, -25%); }
+        40% { transform: translate(-5%, 25%); }
+        50% { transform: translate(-15%, 10%); }
+        60% { transform: translate(15%, 0%); }
+        70% { transform: translate(0%, 15%); }
+        80% { transform: translate(3%, 35%); }
+        90% { transform: translate(-10%, 10%); }
+    }
+
+    /* Hero parallax */
+    .hero-bg {
+        background-image: url('./images/photo_brave-pexels.com_3970340.jpg');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        will-change: transform;
+    }
+
+    /* Blurred sticky nav */
+    .nav-blur {
+        backdrop-filter: blur(10px);
+        background: rgba(10, 10, 10, 0.95);
+    }
+
+    /* Magnetic button base */
+    .magnetic-btn {
+        will-change: transform;
+    }
+
+    /* Text splitting setup */
+    .split-lines {
+        overflow: hidden;
+    }
+    .split-words {
+        display: inline-block;
+    }
+
+    /* Service cards glass effect */
+    .service-glass {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        transition: transform 0.3s ease;
+    }
+
+    /* Service card hover effect - clean scale up */
+    .service-card:hover {
+        transform: scale(1.05);
+    }
+
+    /* Language toggle */
+    .lang-toggle {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        transition: all 0.3s ease;
+    }
+    .lang-toggle:hover {
+        background: rgba(255, 255, 255, 0.2);
+        border-color: rgba(255, 255, 255, 0.3);
+    }
+    .lang-toggle.active {
+        background: #c8c8c8;
+        color: #0a0a0a;
+        border-color: #c8c8c8;
+    }
+
+    /* Portfolio horizontal scrolling gallery */
+    .portfolio-gallery {
+        overflow-x: auto;
+        overflow-y: hidden;
+        white-space: nowrap;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        cursor: grab;
+        user-select: none;
+    }
+    .portfolio-gallery::-webkit-scrollbar {
+        display: none;
+    }
+    .portfolio-gallery:active {
+        cursor: grabbing;
+    }
+
+    .portfolio-card {
+        display: inline-block;
+        white-space: normal;
+        vertical-align: top;
+        margin-right: 24px;
+        transition: transform 0.3s ease;
+        background: rgba(26, 26, 26, 0.8);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .portfolio-card:hover {
+        transform: scale(1.05);
+    }
+
+    .portfolio-card:last-child {
+        margin-right: 0;
+    }
+
+    .portfolio-card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+    }
+
+    /* Reduced motion support */
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+    </style>
+</head>
+
+<body class="font-body bg-[#0a0a0a] text-white grain">
+
+<!-- Custom Cursor -->
+<div class="cursor"></div>
+
+<!-- Sticky Nav with blur effect -->
+<nav id="main-nav" class="fixed w-full top-0 z-50 transition-all duration-500 py-4">
+    <div class="max-w-6xl mx-auto px-6 flex justify-between items-center">
+        <div class="text-white">
+            <img id="nav-logo" src="./images/logo_white.png" alt="Soudure Guy Morin" class="w-auto" style="height: 280px;">
+        </div>
+        <div class="flex items-center space-x-4">
+            <button id="lang-toggle" class="lang-toggle px-3 py-1 rounded-md text-sm font-heading font-medium">
+                EN
+            </button>
+            <a href="tel:819-449-7231" class="text-white font-heading text-lg font-medium hover:text-accent transition-colors duration-300">
+                819-449-7231
+            </a>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section with Parallax -->
+<section class="hero relative h-screen flex items-center justify-center overflow-hidden">
+    <div class="hero-bg absolute inset-0 z-0"></div>
+    <div class="absolute inset-0 bg-black bg-opacity-60 z-10"></div>
+    
+    <div class="relative z-20 text-center text-white max-w-4xl mx-auto px-6">
+        <div class="hero-title-container mb-6">
+            <h1 class="hero-title font-heading text-4xl md:text-6xl lg:text-7xl font-bold leading-tight" data-key="hero_title">
+                <span class="split-words">On</span>
+                <span class="split-words">soude.</span>
+                <span class="split-words">On</span>
+                <span class="split-words">répare.</span>
+                <br>
+                <span class="split-words">On</span>
+                <span class="split-words">fabrique.</span>
+            </h1>
+        </div>
+        
+        <p class="hero-subtitle text-xl md:text-2xl mb-8 opacity-0" data-key="hero_subtitle">
+            Un appel pis c'est réglé.
+        </p>
+        
+        <div class="hero-cta opacity-0">
+            <a href="tel:819-449-7231" class="magnetic-btn inline-block bg-white text-black font-heading text-lg px-8 py-4 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105">
+                819-449-7231
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="py-20 bg-[#111111] relative overflow-hidden">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+        <div class="about-content">
+            <p class="reveal-text text-lg md:text-xl text-[#cccccc] mb-8 leading-relaxed" data-key="about_text">
+                Depuis <span class="counter-year font-heading font-bold text-accent">2017</span>, 
+                Guy Morin offre des services de soudure mobile partout en Outaouais. 
+                <br><br>
+                Que ce soit pour réparer, fabriquer ou souder, on se déplace chez vous 
+                avec tout l'équipement nécessaire.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section - 4 cards in single row, no fade animations, hover scale -->
+<section class="py-20 bg-[#0a0a0a]">
+    <div class="max-w-6xl mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="reveal-text font-heading text-3xl md:text-4xl font-bold text-white mb-6" data-key="services_title">
+                Nos services
+            </h2>
+        </div>
+        
+        <div class="services-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="service-card service-glass p-8 rounded-xl">
+                <div class="text-accent mb-4">
+                    <i data-lucide="truck" class="w-12 h-12"></i>
+                </div>
+                <h3 class="font-heading text-xl font-semibold text-white mb-4" data-key="service_mobile_title">Soudure mobile</h3>
+                <p class="text-[#999999]" data-key="service_mobile_desc">
+                    On se déplace sur votre site avec notre camion équipé. Soudure MIG, TIG et à l'arc sur place. Pas besoin de transporter vos pièces.
+                </p>
+            </div>
+            
+            <div class="service-card service-glass p-8 rounded-xl">
+                <div class="text-accent mb-4">
+                    <i data-lucide="tractor" class="w-12 h-12"></i>
+                </div>
+                <h3 class="font-heading text-xl font-semibold text-white mb-4" data-key="service_machinery_title">Réparation de machinerie agricole</h3>
+                <p class="text-[#999999]" data-key="service_machinery_desc">
+                    Tracteurs, chargeuses, cultivateurs, semoirs. On répare les cadres fissurés, les bras hydrauliques et les composantes usées directement à la ferme.
+                </p>
+            </div>
+            
+            <div class="service-card service-glass p-8 rounded-xl">
+                <div class="text-accent mb-4">
+                    <i data-lucide="hammer" class="w-12 h-12"></i>
+                </div>
+                <h3 class="font-heading text-xl font-semibold text-white mb-4" data-key="service_fabrication_title">Fabrication sur mesure</h3>
+                <p class="text-[#999999]" data-key="service_fabrication_desc">
+                    Rampes d'escalier, garde-fous, supports à bois, racks de rangement. On fabrique selon vos plans ou on dessine avec vous.
+                </p>
+            </div>
+            
+            <div class="service-card service-glass p-8 rounded-xl">
+                <div class="text-accent mb-4">
+                    <i data-lucide="alert-circle" class="w-12 h-12"></i>
+                </div>
+                <h3 class="font-heading text-xl font-semibold text-white mb-4" data-key="service_emergency_title">Soudure d'urgence</h3>
+                <p class="text-[#999999]" data-key="service_emergency_desc">
+                    Bris de machinerie en pleine saison? On est disponible 7 jours sur 7 pour les urgences. Appelez, on arrive.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Us Section -->
+<section class="py-20 bg-[#111111]">
+    <div class="max-w-6xl mx-auto px-6">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <div class="why-content">
+                <h2 class="reveal-text font-heading text-3xl md:text-4xl font-bold text-white mb-8" data-key="why_title">
+                    Pourquoi Guy Morin?
+                </h2>
+                
+                <div class="space-y-6">
+                    <div class="reveal-text">
+                        <div class="flex items-start">
+                            <div class="text-accent mr-4 mt-1">
+                                <i data-lucide="check-circle" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-heading font-semibold text-white mb-2" data-key="why_experience_title">Plus de 15 ans de métier</h3>
+                                <p class="text-[#999999]" data-key="why_experience_desc">Guy a commencé à souder à 18 ans. Il connaît l'acier, l'aluminium, l'inox. Chaque job est faite proprement du premier coup.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="reveal-text">
+                        <div class="flex items-start">
+                            <div class="text-accent mr-4 mt-1">
+                                <i data-lucide="truck" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-heading font-semibold text-white mb-2" data-key="why_mobile_title">Service mobile complet</h3>
+                                <p class="text-[#999999]" data-key="why_mobile_desc">Le camion est équipé MIG, TIG, arc, meuleuse, plasma. On arrive prêt à travailler, pas besoin de faire deux voyages.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="reveal-text">
+                        <div class="flex items-start">
+                            <div class="text-accent mr-4 mt-1">
+                                <i data-lucide="map-pin" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-heading font-semibold text-white mb-2" data-key="why_region_title">On connaît la région</h3>
+                                <p class="text-[#999999]" data-key="why_region_desc">Basé à Déléage depuis toujours. De Maniwaki à Gatineau, on connaît chaque rang et chaque chemin de terre.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="reveal-text">
+                        <div class="flex items-start">
+                            <div class="text-accent mr-4 mt-1">
+                                <i data-lucide="dollar-sign" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-heading font-semibold text-white mb-2" data-key="why_pricing_title">Prix honnêtes</h3>
+                                <p class="text-[#999999]" data-key="why_pricing_desc">Soumission gratuite, pas de surprise sur la facture. On vous dit le prix avant de commencer.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="parallax-container relative overflow-hidden rounded-xl h-96">
+                <img src="./images/photo_brave-pexels.com_3970339.jpg" 
+                     alt="Soudeur au travail" 
+                     class="parallax-image w-full h-full object-cover">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Portfolio/Réalisations Section - Horizontal Scrolling Gallery -->
+<section class="py-20 bg-[#0a0a0a]">
+    <div class="max-w-6xl mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="reveal-text font-heading text-3xl md:text-4xl font-bold text-white mb-6" data-key="projects_title">
+                Nos réalisations
+            </h2>
+        </div>
+        
+        <div id="portfolio-gallery" class="portfolio-gallery pb-4">
+            <div class="portfolio-card w-80 rounded-xl overflow-hidden">
+                <img src="./images/photo_brave-pexels.com_3970339.jpg" alt="Soudure de rampe d'escalier" class="rounded-t-xl">
+                <div class="p-6">
+                    <h3 class="font-heading text-lg font-semibold text-white mb-2" data-key="project_1_title">Rampe d'escalier résidentielle</h3>
+                    <p class="text-accent text-sm font-medium mb-3" data-key="project_1_location">Déléage</p>
+                    <p class="text-[#999999] text-sm" data-key="project_1_desc">
+                        Fabrication et installation d'une rampe en acier peint noir pour un escalier extérieur de 12 marches.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="portfolio-card w-80 rounded-xl overflow-hidden">
+                <img src="./images/photo_brave-pexels.com_5845969.jpg" alt="Réparation de chargeuse" class="rounded-t-xl">
+                <div class="p-6">
+                    <h3 class="font-heading text-lg font-semibold text-white mb-2" data-key="project_2_title">Réparation de chargeuse Case</h3>
+                    <p class="text-accent text-sm font-medium mb-3" data-key="project_2_location">Ferme à Maniwaki</p>
+                    <p class="text-[#999999] text-sm" data-key="project_2_desc">
+                        Soudure d'un bras hydraulique fissuré sur une chargeuse Case 580. Réparation sur place en 4 heures.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="portfolio-card w-80 rounded-xl overflow-hidden">
+                <img src="./images/photo_brave-pexels.com_8216252.jpg" alt="Structure de carport" class="rounded-t-xl">
+                <div class="p-6">
+                    <h3 class="font-heading text-lg font-semibold text-white mb-2" data-key="project_3_title">Structure de carport</h3>
+                    <p class="text-accent text-sm font-medium mb-3" data-key="project_3_location">Gracefield</p>
+                    <p class="text-[#999999] text-sm" data-key="project_3_desc">
+                        Fabrication d'un carport en acier galvanisé 20x24 pieds avec toit en pente.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="portfolio-card w-80 rounded-xl overflow-hidden">
+                <img src="./images/photo_brave-pexels.com_5846247.jpg" alt="Plancher de remorque" class="rounded-t-xl">
+                <div class="p-6">
+                    <h3 class="font-heading text-lg font-semibold text-white mb-2" data-key="project_4_title">Plancher de remorque</h3>
+                    <p class="text-accent text-sm font-medium mb-3" data-key="project_4_location">Kazabazua</p>
+                    <p class="text-[#999999] text-sm" data-key="project_4_desc">
+                        Remplacement complet du plancher d'une remorque plate-forme 16 pieds. Acier 3/16.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="portfolio-card w-80 rounded-xl overflow-hidden">
+                <img src="./images/photo_brave-pexels.com_15016479.jpg" alt="Garde-fous commerciaux" class="rounded-t-xl">
+                <div class="p-6">
+                    <h3 class="font-heading text-lg font-semibold text-white mb-2" data-key="project_5_title">Garde-fous commerciaux</h3>
+                    <p class="text-accent text-sm font-medium mb-3" data-key="project_5_location">Gatineau</p>
+                    <p class="text-[#999999] text-sm" data-key="project_5_desc">
+                        Installation de garde-fous conformes pour un commerce. 120 pieds linéaires.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="portfolio-card w-80 rounded-xl overflow-hidden">
+                <img src="./images/photo_brave-pexels.com_13944023.jpg" alt="Réparation d'urgence" class="rounded-t-xl">
+                <div class="p-6">
+                    <h3 class="font-heading text-lg font-semibold text-white mb-2" data-key="project_6_title">Réparation d'urgence</h3>
+                    <p class="text-accent text-sm font-medium mb-3" data-key="project_6_location">Low</p>
+                    <p class="text-[#999999] text-sm" data-key="project_6_desc">
+                        Bris de cultivateur en pleine saison des semences. Intervention le jour même, retour au champ en 3 heures.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Service Area Section -->
+<section class="py-20 bg-[#0d0d0d] text-white">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+        <h2 class="reveal-text font-heading text-3xl md:text-4xl font-bold mb-8" data-key="areas_title">
+            Zones desservies
+        </h2>
+        
+        <p class="reveal-text text-lg text-[#999999] mb-8" data-key="areas_subtitle">
+            On se déplace dans toute la région de l'Outaouais
+        </p>
+        
+        <div class="service-tags flex flex-wrap justify-center gap-4" data-reveal="stagger">
+            <span class="bg-[#1a1a1a] border border-[#333333] text-[#cccccc] px-5 py-2 rounded-full font-medium">Déléage</span>
+            <span class="bg-[#1a1a1a] border border-[#333333] text-[#cccccc] px-5 py-2 rounded-full font-medium">Maniwaki</span>
+            <span class="bg-[#1a1a1a] border border-[#333333] text-[#cccccc] px-5 py-2 rounded-full font-medium">Gatineau</span>
+            <span class="bg-[#1a1a1a] border border-[#333333] text-[#cccccc] px-5 py-2 rounded-full font-medium">Hull</span>
+            <span class="bg-[#1a1a1a] border border-[#333333] text-[#cccccc] px-5 py-2 rounded-full font-medium">Val-des-Monts</span>
+            <span class="bg-[#1a1a1a] border border-[#333333] text-[#cccccc] px-5 py-2 rounded-full font-medium">Cantley</span>
+            <span class="bg-[#1a1a1a] border border-[#333333] text-[#cccccc] px-5 py-2 rounded-full font-medium">Chelsea</span>
+            <span class="bg-[#1a1a1a] border border-[#333333] text-[#cccccc] px-5 py-2 rounded-full font-medium">Wakefield</span>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="py-20 bg-[#111111]">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+        <h2 class="reveal-text font-heading text-3xl md:text-4xl font-bold text-white mb-8" data-key="contact_title">
+            Nous joindre
+        </h2>
+        
+        <div class="contact-info space-y-6 mb-12">
+            <div class="reveal-text">
+                <p class="text-xl text-[#999999] mb-4" data-key="contact_call">Appelez-nous pour un devis gratuit</p>
+                <a href="tel:819-449-7231" class="magnetic-btn inline-block text-4xl md:text-5xl font-heading font-bold text-accent hover:text-white transition-colors duration-300">
+                    819-449-7231
+                </a>
+            </div>
+            
+            <div class="reveal-text">
+                <p class="text-lg text-[#999999]" data-key="contact_email">
+                    <i data-lucide="mail" class="inline w-5 h-5 mr-2"></i>
+                    info@souduremorin.ca
+                </p>
+            </div>
+            
+            <div class="reveal-text">
+                <p class="text-lg text-[#999999]" data-key="contact_address">
+                    <i data-lucide="map-pin" class="inline w-5 h-5 mr-2"></i>
+                    121 ch. Sainte-Thérèse-de-la-Gatineau, Déléage QC J9E 3A8
+                </p>
+            </div>
+        </div>
+        
+        <div class="reveal-text">
+            <p class="text-[#888888]" data-key="contact_availability">
+                Disponible 7 jours sur 7 pour les urgences
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-[#050505] text-white py-8 border-t border-[#1a1a1a]">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+        <p class="font-heading text-lg font-semibold mb-2">Soudure Guy Morin inc.</p>
+        <p class="text-[#555555] text-sm">© 2025 - Tous droits réservés</p>
+    </div>
+</footer>
+
+<script>
+// Language translations
+const translations = {
+  fr: {
+    hero_title: '<span class="split-words">On</span>\n<span class="split-words">soude.</span>\n<span class="split-words">On</span>\n<span class="split-words">répare.</span>\n<br>\n<span class="split-words">On</span>\n<span class="split-words">fabrique.</span>',
+    hero_subtitle: 'Un appel pis c\'est réglé.',
+    about_text: 'Depuis <span class="counter-year font-heading font-bold text-accent">2017</span>, Guy Morin offre des services de soudure mobile partout en Outaouais. <br><br> Que ce soit pour réparer, fabriquer ou souder, on se déplace chez vous avec tout l\'équipement nécessaire.',
+    services_title: 'Nos services',
+    service_mobile_title: 'Soudure mobile',
+    service_mobile_desc: 'On se déplace sur votre site avec notre camion équipé. Soudure MIG, TIG et à l\'arc sur place. Pas besoin de transporter vos pièces.',
+    service_machinery_title: 'Réparation de machinerie agricole',
+    service_machinery_desc: 'Tracteurs, chargeuses, cultivateurs, semoirs. On répare les cadres fissurés, les bras hydrauliques et les composantes usées directement à la ferme.',
+    service_fabrication_title: 'Fabrication sur mesure',
+    service_fabrication_desc: 'Rampes d\'escalier, garde-fous, supports à bois, racks de rangement. On fabrique selon vos plans ou on dessine avec vous.',
+    service_emergency_title: 'Soudure d\'urgence',
+    service_emergency_desc: 'Bris de machinerie en pleine saison? On est disponible 7 jours sur 7 pour les urgences. Appelez, on arrive.',
+    why_title: 'Pourquoi Guy Morin?',
+    why_experience_title: 'Plus de 15 ans de métier',
+    why_experience_desc: 'Guy a commencé à souder à 18 ans. Il connaît l\'acier, l\'aluminium, l\'inox. Chaque job est faite proprement du premier coup.',
+    why_mobile_title: 'Service mobile complet',
+    why_mobile_desc: 'Le camion est équipé MIG, TIG, arc, meuleuse, plasma. On arrive prêt à travailler, pas besoin de faire deux voyages.',
+    why_region_title: 'On connaît la région',
+    why_region_desc: 'Basé à Déléage depuis toujours. De Maniwaki à Gatineau, on connaît chaque rang et chaque chemin de terre.',
+    why_pricing_title: 'Prix honnêtes',
+    why_pricing_desc: 'Soumission gratuite, pas de surprise sur la facture. On vous dit le prix avant de commencer.',
+    projects_title: 'Nos réalisations',
+    project_1_title: 'Rampe d\'escalier résidentielle',
+    project_1_location: 'Déléage',
+    project_1_desc: 'Fabrication et installation d\'une rampe en acier peint noir pour un escalier extérieur de 12 marches.',
+    project_2_title: 'Réparation de chargeuse Case',
+    project_2_location: 'Ferme à Maniwaki',
+    project_2_desc: 'Soudure d\'un bras hydraulique fissuré sur une chargeuse Case 580. Réparation sur place en 4 heures.',
+    project_3_title: 'Structure de carport',
+    project_3_location: 'Gracefield',
+    project_3_desc: 'Fabrication d\'un carport en acier galvanisé 20x24 pieds avec toit en pente.',
+    project_4_title: 'Plancher de remorque',
+    project_4_location: 'Kazabazua',
+    project_4_desc: 'Remplacement complet du plancher d\'une remorque plate-forme 16 pieds. Acier 3/16.',
+    project_5_title: 'Garde-fous commerciaux',
+    project_5_location: 'Gatineau',
+    project_5_desc: 'Installation de garde-fous conformes pour un commerce. 120 pieds linéaires.',
+    project_6_title: 'Réparation d\'urgence',
+    project_6_location: 'Low',
+    project_6_desc: 'Bris de cultivateur en pleine saison des semences. Intervention le jour même, retour au champ en 3 heures.',
+    areas_title: 'Zones desservies',
+    areas_subtitle: 'On se déplace dans toute la région de l\'Outaouais',
+    contact_title: 'Nous joindre',
+    contact_call: 'Appelez-nous pour un devis gratuit',
+    contact_email: '<i data-lucide="mail" class="inline w-5 h-5 mr-2"></i> info@souduremorin.ca',
+    contact_address: '<i data-lucide="map-pin" class="inline w-5 h-5 mr-2"></i> 121 ch. Sainte-Thérèse-de-la-Gatineau, Déléage QC J9E 3A8',
+    contact_availability: 'Disponible 7 jours sur 7 pour les urgences'
+  },
+  en: {
+    hero_title: '<span class="split-words">We</span>\n<span class="split-words">weld.</span>\n<span class="split-words">We</span>\n<span class="split-words">repair.</span>\n<br>\n<span class="split-words">We</span>\n<span class="split-words">build.</span>',
+    hero_subtitle: 'One call and it\'s fixed.',
+    about_text: 'Since <span class="counter-year font-heading font-bold text-accent">2017</span>, Guy Morin has been providing mobile welding services throughout Outaouais. <br><br> Whether it\'s repairing, building or welding, we come to you with all the necessary equipment.',
+    services_title: 'Our Services',
+    service_mobile_title: 'Mobile Welding',
+    service_mobile_desc: 'We come to your site with our fully equipped truck. MIG, TIG and arc welding on location. No need to transport your parts.',
+    service_machinery_title: 'Agricultural Machinery Repair',
+    service_machinery_desc: 'Tractors, loaders, cultivators, seeders. We repair cracked frames, hydraulic arms and worn components directly at the farm.',
+    service_fabrication_title: 'Custom Fabrication',
+    service_fabrication_desc: 'Stair railings, guard rails, wood supports, storage racks. We build according to your plans or design with you.',
+    service_emergency_title: 'Emergency Welding',
+    service_emergency_desc: 'Equipment breakdown in peak season? We\'re available 7 days a week for emergencies. Call, we\'ll be there.',
+    why_title: 'Why Guy Morin?',
+    why_experience_title: 'Over 15 years in the trade',
+    why_experience_desc: 'Guy started welding at 18. He knows steel, aluminum, stainless steel. Every job is done right the first time.',
+    why_mobile_title: 'Complete mobile service',
+    why_mobile_desc: 'The truck is equipped with MIG, TIG, arc, grinder, plasma. We arrive ready to work, no need for two trips.',
+    why_region_title: 'We know the region',
+    why_region_desc: 'Based in Déléage forever. From Maniwaki to Gatineau, we know every back road and dirt path.',
+    why_pricing_title: 'Honest pricing',
+    why_pricing_desc: 'Free quotes, no surprises on the bill. We tell you the price before we start.',
+    projects_title: 'Our Work',
+    project_1_title: 'Residential stair railing',
+    project_1_location: 'Déléage',
+    project_1_desc: 'Fabrication and installation of a black painted steel railing for a 12-step exterior staircase.',
+    project_2_title: 'Case loader repair',
+    project_2_location: 'Farm in Maniwaki',
+    project_2_desc: 'Welding of a cracked hydraulic arm on a Case 580 loader. On-site repair in 4 hours.',
+    project_3_title: 'Carport structure',
+    project_3_location: 'Gracefield',
+    project_3_desc: 'Fabrication of a 20x24 foot galvanized steel carport with sloped roof.',
+    project_4_title: 'Trailer floor',
+    project_4_location: 'Kazabazua',
+    project_4_desc: 'Complete floor replacement for a 16-foot flatbed trailer. 3/16 steel.',
+    project_5_title: 'Commercial guardrails',
+    project_5_location: 'Gatineau',
+    project_5_desc: 'Installation of compliant guardrails for a business. 120 linear feet.',
+    project_6_title: 'Emergency repair',
+    project_6_location: 'Low',
+    project_6_desc: 'Cultivator breakdown during planting season. Same-day intervention, back to the field in 3 hours.',
+    areas_title: 'Service Areas',
+    areas_subtitle: 'We serve the entire Outaouais region',
+    contact_title: 'Contact Us',
+    contact_call: 'Call us for a free quote',
+    contact_email: '<i data-lucide="mail" class="inline w-5 h-5 mr-2"></i> info@souduremorin.ca',
+    contact_address: '<i data-lucide="map-pin" class="inline w-5 h-5 mr-2"></i> 121 ch. Sainte-Thérèse-de-la-Gatineau, Déléage QC J9E 3A8',
+    contact_availability: 'Available 7 days a week for emergencies'
+  }
+};
+
+let currentLang = 'fr';
+
+// Language toggle functionality
+function toggleLanguage() {
+  const toggle = document.getElementById('lang-toggle');
+  currentLang = currentLang === 'fr' ? 'en' : 'fr';
+  
+  toggle.textContent = currentLang === 'fr' ? 'EN' : 'FR';
+  toggle.classList.toggle('active');
+  
+  // Update all translatable elements
+  Object.keys(translations[currentLang]).forEach(key => {
+    const elements = document.querySelectorAll(`[data-key="${key}"]`);
+    elements.forEach(el => {
+      if (key === 'hero_title') {
+        el.innerHTML = translations[currentLang][key];
+        // Re-apply split-words functionality for animations
+        const words = el.querySelectorAll('.split-words');
+        if (words.length === 0) {
+          // Need to re-initialize for animations
+          initHeroTitle();
+        }
+      } else if (key.includes('email') || key.includes('address')) {
+        el.innerHTML = translations[currentLang][key];
+        // Re-initialize Lucide icons
+        lucide.createIcons();
+      } else {
+        el.innerHTML = translations[currentLang][key];
+      }
+    });
+  });
+  
+  // Update HTML lang attribute
+  document.documentElement.lang = currentLang;
+}
+
+// Initialize language toggle
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('lang-toggle').addEventListener('click', toggleLanguage);
+});
+
+// Initialize Lucide icons
+lucide.createIcons();
+
+// Smooth scroll setup with Lenis
+const lenis = new Lenis({
+  duration: 1.2,
+  easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+  orientation: 'vertical',
+  smoothWheel: true
+});
+
+function raf(time) {
+  lenis.raf(time);
+  requestAnimationFrame(raf);
+}
+requestAnimationFrame(raf);
+
+// Register GSAP plugins
+gsap.registerPlugin(ScrollTrigger);
+
+// Connect Lenis to ScrollTrigger
+lenis.on('scroll', ScrollTrigger.update);
+gsap.ticker.add((time) => lenis.raf(time * 1000));
+gsap.ticker.lagSmoothing(0);
+
+// Portfolio horizontal scroll with mouse movement
+document.addEventListener('DOMContentLoaded', () => {
+  const gallery = document.getElementById('portfolio-gallery');
+  let isMouseDown = false;
+  let startX = 0;
+  let scrollLeft = 0;
+  let mouseMoveStartX = 0;
+
+  // Mouse drag functionality
+  gallery.addEventListener('mousedown', (e) => {
+    isMouseDown = true;
+    gallery.style.cursor = 'grabbing';
+    startX = e.pageX - gallery.offsetLeft;
+    scrollLeft = gallery.scrollLeft;
+    mouseMoveStartX = e.clientX;
+  });
+
+  gallery.addEventListener('mouseleave', () => {
+    isMouseDown = false;
+    gallery.style.cursor = 'grab';
+  });
+
+  gallery.addEventListener('mouseup', () => {
+    isMouseDown = false;
+    gallery.style.cursor = 'grab';
+  });
+
+  gallery.addEventListener('mousemove', (e) => {
+    if (!isMouseDown) {
+      // Mouse-driven parallax scroll when not dragging
+      const rect = gallery.getBoundingClientRect();
+      const mouseX = e.clientX - rect.left;
+      const galleryWidth = rect.width;
+      const maxScroll = gallery.scrollWidth - gallery.clientWidth;
+      
+      // Convert mouse position to scroll position (0 to maxScroll)
+      const scrollPosition = (mouseX / galleryWidth) * maxScroll;
+      gallery.scrollTo({
+        left: scrollPosition,
+        behavior: 'smooth'
+      });
+      return;
+    }
+
+    // Drag scrolling
+    e.preventDefault();
+    const x = e.pageX - gallery.offsetLeft;
+    const walk = (x - startX) * 2; // Scroll speed multiplier
+    gallery.scrollLeft = scrollLeft - walk;
+  });
+
+  // Touch support for mobile
+  gallery.addEventListener('touchstart', (e) => {
+    startX = e.touches[0].pageX - gallery.offsetLeft;
+    scrollLeft = gallery.scrollLeft;
+  });
+
+  gallery.addEventListener('touchmove', (e) => {
+    if (!startX) return;
+    e.preventDefault();
+    const x = e.touches[0].pageX - gallery.offsetLeft;
+    const walk = (x - startX) * 2;
+    gallery.scrollLeft = scrollLeft - walk;
+  });
+});
+
+// Check for reduced motion
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (prefersReducedMotion) {
+  gsap.set('*', { clearProps: 'all' });
+} else {
+  // Initialize all animations
+  initAnimations();
+}
+
+function initHeroTitle() {
+  const heroWords = document.querySelectorAll('.hero-title .split-words');
+  gsap.from(heroWords, {
+    opacity: 0,
+    y: 100,
+    rotateX: -90,
+    stagger: 0.1,
+    duration: 1,
+    ease: 'power3.out',
+    delay: 0.5
+  });
+}
+
+function initAnimations() {
+  // Custom cursor
+  const cursor = document.querySelector('.cursor');
+  let mouseX = 0, mouseY = 0, cursorX = 0, cursorY = 0;
+
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX - 10;
+    mouseY = e.clientY - 10;
+  });
+
+  function renderCursor() {
+    cursorX += (mouseX - cursorX) * 0.15;
+    cursorY += (mouseY - cursorY) * 0.15;
+    cursor.style.left = cursorX + 'px';
+    cursor.style.top = cursorY + 'px';
+    requestAnimationFrame(renderCursor);
+  }
+  renderCursor();
+
+  // Cursor hover states
+  document.querySelectorAll('a, button, .service-card, .portfolio-card').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('cursor--hover'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('cursor--hover'));
+  });
+
+  // Sticky nav blur + logo shrink — scrubbed to scroll, zero lag
+  const navLogo = document.getElementById('nav-logo');
+  const mainNav = document.getElementById('main-nav');
+
+  gsap.to(navLogo, {
+    height: 120,
+    ease: "none",
+    scrollTrigger: {
+      trigger: "body",
+      start: "top top",
+      end: "200px top",
+      scrub: true
+    }
+  });
+
+  gsap.to(mainNav, {
+    paddingTop: "0.25rem",
+    paddingBottom: "0.25rem",
+    ease: "none",
+    scrollTrigger: {
+      trigger: "body",
+      start: "top top",
+      end: "200px top",
+      scrub: true
+    }
+  });
+
+  ScrollTrigger.create({
+    start: "top -80",
+    end: 99999,
+    toggleClass: {className: "nav-blur", targets: "#main-nav"}
+  });
+
+  // Hero parallax background
+  gsap.to('.hero-bg', {
+    y: -150,
+    ease: 'none',
+    scrollTrigger: {
+      trigger: '.hero',
+      start: 'top top',
+      end: 'bottom top',
+      scrub: true
+    }
+  });
+
+  // Hero title word-by-word animation
+  initHeroTitle();
+
+  // Hero subtitle and CTA
+  gsap.to('.hero-subtitle', {
+    opacity: 1,
+    y: 0,
+    duration: 0.8,
+    ease: 'power3.out',
+    delay: 1.5
+  });
+
+  gsap.to('.hero-cta', {
+    opacity: 1,
+    y: 0,
+    duration: 0.8,
+    ease: 'power3.out',
+    delay: 2
+  });
+
+  // Counter animations
+  function animateCounter(selector, finalValue, suffix = '') {
+    ScrollTrigger.create({
+      trigger: selector,
+      start: 'top 80%',
+      onEnter: () => {
+        let obj = { value: 0 };
+        gsap.to(obj, {
+          value: finalValue,
+          duration: 2,
+          ease: 'power2.out',
+          onUpdate: function() {
+            document.querySelector(selector).textContent = Math.round(obj.value) + suffix;
+          }
+        });
+      }
+    });
+  }
+
+  animateCounter('.counter-year', 2017);
+
+  // Generic reveal animations
+  gsap.utils.toArray('.reveal-text').forEach(el => {
+    gsap.from(el, {
+      opacity: 0,
+      y: 60,
+      duration: 1,
+      ease: 'power3.out',
+      scrollTrigger: {
+        trigger: el,
+        start: 'top 85%'
+      }
+    });
+  });
+
+  // Service cards - NO fade-in animations, just visible immediately
+  // Portfolio gallery reveal
+  gsap.from('#portfolio-gallery', {
+    opacity: 0,
+    y: 60,
+    duration: 1,
+    ease: 'power3.out',
+    scrollTrigger: {
+      trigger: '#portfolio-gallery',
+      start: 'top 80%'
+    }
+  });
+
+  // Staggered service tags
+  gsap.from('.service-tags span', {
+    opacity: 0,
+    scale: 0.8,
+    y: 20,
+    stagger: 0.05,
+    duration: 0.6,
+    ease: 'back.out(1.7)',
+    scrollTrigger: {
+      trigger: '.service-tags',
+      start: 'top 85%'
+    }
+  });
+
+  // Why section stagger
+  gsap.from('.why-content > div', {
+    opacity: 0,
+    x: -40,
+    stagger: 0.1,
+    duration: 0.8,
+    ease: 'power3.out',
+    scrollTrigger: {
+      trigger: '.why-content',
+      start: 'top 80%'
+    }
+  });
+
+  // Parallax image
+  gsap.to('.parallax-image', {
+    y: '-10%',
+    ease: 'none',
+    scrollTrigger: {
+      trigger: '.parallax-container',
+      start: 'top bottom',
+      end: 'bottom top',
+      scrub: true
+    }
+  });
+
+  // Contact info stagger
+  gsap.from('.contact-info > div', {
+    opacity: 0,
+    y: 40,
+    stagger: 0.1,
+    duration: 0.8,
+    ease: 'power3.out',
+    scrollTrigger: {
+      trigger: '.contact-info',
+      start: 'top 85%'
+    }
+  });
+
+  // Magnetic buttons
+  document.querySelectorAll('.magnetic-btn').forEach(btn => {
+    btn.addEventListener('mousemove', (e) => {
+      const rect = btn.getBoundingClientRect();
+      const x = (e.clientX - rect.left - rect.width / 2) * 0.3;
+      const y = (e.clientY - rect.top - rect.height / 2) * 0.3;
+      gsap.to(btn, { x, y, duration: 0.3, ease: 'power2.out' });
+    });
+    
+    btn.addEventListener('mouseleave', () => {
+      gsap.to(btn, { x: 0, y: 0, duration: 0.6, ease: 'elastic.out(1, 0.4)' });
+    });
+  });
+}
+</script>
+
+</body>
+</html>
